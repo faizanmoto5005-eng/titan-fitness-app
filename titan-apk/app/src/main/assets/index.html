@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Titan Fitness</title>
+<style>
+:root{--iron:#101114;--steel:#1b1e24;--plate:#272b33;--ember:#ff5a1f;--gold:#ffc24b;--chalk:#f2efea;--mute:#9aa0aa;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--iron);color:var(--chalk);font-family:'Barlow','Segoe UI',Roboto,system-ui,sans-serif;overscroll-behavior:none}
+h1,h2,h3,.d{font-family:'Bebas Neue',Impact,'Arial Narrow Bold',sans-serif;font-weight:400;letter-spacing:.04em}
+#app{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto;position:relative}
+main{flex:1;overflow-y:auto;padding:0 0 100px;scroll-behavior:smooth}
+.top{padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;background:linear-gradient(var(--iron) 70%,transparent);z-index:5}
+.top .logo{width:38px;height:38px}
+.top b{font-size:24px;line-height:1}
+.top small{display:block;color:var(--mute);font-size:11px;letter-spacing:.12em}
+section{display:none;padding:0 18px;animation:in .35s ease}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+.hero{position:relative;border-radius:26px;overflow:hidden;padding:28px 22px 24px;min-height:360px;background:radial-gradient(circle at 85% 10%,#ff5a1f55,transparent 55%),radial-gradient(circle at 0 100%,#ffc24b33,transparent 50%),linear-gradient(160deg,#23262d,#0b0c0e);display:flex;flex-direction:column;justify-content:flex-end;border:1px solid #ffffff14}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero h1{font-size:86px;line-height:.86;position:relative}
+.hero h1 span{color:var(--ember);display:block;font-size:64px}
+.hero p{color:#d6d2cb;margin:12px 0 18px;max-width:300px;position:relative;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 20px;font:700 16px 'Barlow',system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,var(--ember),#ff8a1f);text-decoration:none;box-shadow:0 8px 24px #ff5a1f55;cursor:pointer;position:relative}
+.btn.ghost{background:var(--plate);box-shadow:none;color:var(--chalk)}
+.btn.wa{background:linear-gradient(135deg,#1fa855,#25d366);box-shadow:0 8px 24px #25d36644}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:var(--steel);border-radius:var(--r);padding:14px 8px;text-align:center;border:1px solid #ffffff0f}
+.stat b{font-size:34px;color:var(--gold);display:block;line-height:1}
+.stat span{font-size:12px;color:var(--mute)}
+h2{font-size:34px;margin:22px 0 10px}
+h2 em{font-style:normal;color:var(--ember)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{background:var(--steel);border-radius:var(--r);padding:16px;border:1px solid #ffffff0f}
+.feat i{font-style:normal;font-size:28px;display:block;margin-bottom:6px}
+.feat b{display:block;margin-bottom:2px}
+.feat span{font-size:13px;color:var(--mute);line-height:1.35}
+.quote{margin:18px 0;padding:20px;border-radius:var(--r);background:linear-gradient(135deg,var(--ember),#c2370b);font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1.05;letter-spacing:.04em}
+.plan{position:relative;background:var(--steel);border:1px solid #ffffff14;border-radius:22px;padding:20px;margin-bottom:14px;overflow:hidden}
+.plan.hot{border:2px solid var(--ember);background:linear-gradient(160deg,#2a1d17,var(--steel))}
+.tag{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--gold);color:#111;font-weight:800;font-size:11px;padding:4px 40px;letter-spacing:.1em}
+.plan h3{font-size:26px;color:var(--mute)}
+.price{font-family:'Bebas Neue',Impact,sans-serif;font-size:64px;line-height:1;color:var(--chalk)}
+.price small{font-size:22px;color:var(--gold);margin-right:2px}
+.save{display:inline-block;background:#25d36622;color:#4ee38a;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:6px 0 10px}
+.plan ul{list-style:none;margin:8px 0 16px}
+.plan li{padding:5px 0;font-size:14px;color:#d6d2cb}
+.plan li:before{content:"✓";color:var(--ember);font-weight:900;margin-right:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--plate);color:var(--chalk);padding:10px 16px;border-radius:30px;font:600 14px 'Barlow',system-ui,sans-serif;cursor:pointer}
+.chip.on{background:var(--ember);color:#fff;box-shadow:0 4px 16px #ff5a1f66}
+.ex{display:flex;gap:14px;align-items:center;background:var(--steel);border-radius:var(--r);padding:12px;margin-bottom:10px;border:1px solid #ffffff0f;cursor:pointer}
+.ex .ic{flex:none;width:56px;height:56px;border-radius:14px;background:var(--plate);display:grid;place-items:center;font-size:28px}
+.ex b{display:block;font-size:16px}
+.ex .sr{color:var(--gold);font-weight:700;font-size:13px}
+.ex p{display:none;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
+.ex.open p{display:block}
+.ex .t{flex:1}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 4px}
+.day{background:var(--steel);border-radius:12px;padding:8px 0;text-align:center;font-size:11px;color:var(--mute);border:1px solid transparent;cursor:pointer}
+.day b{display:block;font-size:17px;font-family:'Bebas Neue',Impact,sans-serif;color:var(--chalk);letter-spacing:.04em}
+.day.on{border-color:var(--ember);background:#2a1d17}
+.today{background:linear-gradient(135deg,#2a1d17,var(--steel));border:1px solid #ff5a1f55;border-radius:var(--r);padding:14px 16px;margin:8px 0 14px}
+.today b{font-size:26px;font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;color:var(--gold)}
+.meal{display:flex;gap:12px;background:var(--steel);border-radius:var(--r);padding:14px;margin-bottom:10px;border:1px solid #ffffff0f}
+.meal .tm{flex:none;width:64px;font-family:'Bebas Neue',Impact,sans-serif;font-size:19px;color:var(--ember);line-height:1.1}
+.meal b{display:block}
+.meal span{font-size:13px;color:var(--mute);line-height:1.4}
+.macro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.macro div{background:var(--plate);border-radius:14px;text-align:center;padding:10px 2px}
+.macro b{display:block;font-size:20px;font-family:'Bebas Neue',Impact,sans-serif;color:var(--gold);letter-spacing:.04em}
+.macro span{font-size:11px;color:var(--mute)}
+.card{background:var(--steel);border-radius:22px;padding:18px;border:1px solid #ffffff0f;margin-bottom:14px}
+.card label{font-size:12px;color:var(--mute);display:block;margin:10px 0 4px}
+.card input,.card select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff1a;background:var(--iron);color:var(--chalk);font:16px 'Barlow',system-ui,sans-serif}
+.res{margin-top:14px;text-align:center;display:none}
+.res b{font-family:'Bebas Neue',Impact,sans-serif;font-size:58px;color:var(--ember);line-height:1}
+.tips li{margin:0 0 8px 18px;color:#d6d2cb;font-size:14px;line-height:1.4}
+.row{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.row .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--plate);display:grid;place-items:center;font-size:22px}
+.row span{color:var(--mute);font-size:14px;line-height:1.4}
+nav{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;background:#1b1e24f2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:6px;border:1px solid #ffffff1a;box-shadow:0 10px 40px #000a;z-index:9}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:8px 0 6px;border-radius:18px;font:600 11px 'Barlow',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button i{font-style:normal;font-size:21px;filter:grayscale(1)}
+nav button.on{color:#fff;background:linear-gradient(135deg,var(--ember),#ff8a1f)}
+nav button.on i{filter:none}
+.foot{text-align:center;color:var(--mute);font-size:12px;padding:22px 0 6px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#inst{display:none;margin:0 18px 12px;padding:12px 14px;border-radius:14px;background:var(--plate);align-items:center;gap:10px;justify-content:space-between;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="top">
+  <svg class="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ff5a1f"/><path d="M8 13h24v5h-9v14h-6V18H8z" fill="#101114"/></svg>
+  <div><b class="d">TITAN FITNESS</b><small>VAISHALI NAGAR · NAGPUR</small></div>
+ </div>
+ <div id="inst"><span>📲 App ko phone me install karo</span><button class="btn" style="padding:8px 14px;font-size:14px" id="instBtn">Install</button></div>
+ <main id="main">
+
+ <section id="home" class="on">
+  <div class="hero">
+   <svg class="bg" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g opacity=".16" stroke="#fff"><circle cx="300" cy="120" r="110" fill="none" stroke-width="22"/><circle cx="300" cy="120" r="70" fill="none" stroke-width="8"/><circle cx="300" cy="120" r="16" fill="#fff"/></g>
+    <g transform="rotate(-24 250 190)" fill="#ffffff22"><rect x="60" y="176" width="360" height="22" rx="8"/><rect x="100" y="120" width="26" height="134" rx="8" fill="#ff5a1f66"/><rect x="132" y="138" width="20" height="98" rx="6"/><rect x="354" y="120" width="26" height="134" rx="8" fill="#ff5a1f66"/><rect x="326" y="138" width="20" height="98" rx="6"/></g>
+   </svg>
+   <h1 class="d">TITAN<span>FITNESS</span></h1>
+   <p>Pasina bahao. Limits todo. Nagpur ka apna gym — Vaishali Nagar me.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="go('plans')">Membership dekho</button><a class="btn wa" href="#" data-wa="Hi Titan Fitness, mujhe gym join karna hai.">WhatsApp</a></div>
+  </div>
+  <div class="stats"><div class="stat"><b>₹700</b><span>per month</span></div><div class="stat"><b>50+</b><span>exercises</span></div><div class="stat"><b>3</b><span>diet plans</span></div></div>
+  <h2>KYUN <em>TITAN?</em></h2>
+  <div class="grid2">
+   <div class="feat"><i>🏋️</i><b>Strength Zone</b><span>Free weights, racks aur heavy plates</span></div>
+   <div class="feat"><i>🏃</i><b>Cardio Area</b><span>Treadmill, cycle aur fat-burn machines</span></div>
+   <div class="feat"><i>🥗</i><b>Diet Guidance</b><span>Desi Indian diet plans, har goal ke liye</span></div>
+   <div class="feat"><i>🤝</i><b>Trainer Support</b><span>Sahi form, sahi plan, sahi progress</span></div>
+  </div>
+  <div class="quote">"AAJ KA PASINA, KAL KI TAKAT."</div>
+  <div class="card"><h3 style="font-size:24px">AAJ KI MOTIVATION</h3><p id="mot" style="color:#d6d2cb;margin-top:6px;line-height:1.5"></p></div>
+ </section>
+
+ <section id="plans">
+  <h2>MEMBERSHIP <em>PLANS</em></h2>
+  <div class="plan"><h3>1 MONTH</h3><div class="price"><small>₹</small>700</div><ul><li>Full gym access</li><li>Cardio + strength zone</li><li>Trainer guidance</li></ul><a class="btn ghost" style="width:100%" href="#" data-wa="Hi Titan Fitness, mujhe 1 month (₹700) ka plan lena hai.">Join karo — ₹700</a></div>
+  <div class="plan hot"><div class="tag">POPULAR</div><h3>3 MONTHS</h3><div class="price"><small>₹</small>1800</div><span class="save">₹300 ki bachat</span><ul><li>Full gym access</li><li>Personal diet chart</li><li>Workout plan guidance</li></ul><a class="btn" style="width:100%" href="#" data-wa="Hi Titan Fitness, mujhe 3 month (₹1800) ka plan lena hai.">Join karo — ₹1800</a></div>
+  <div class="plan"><div class="tag" style="background:var(--ember);color:#fff">BEST VALUE</div><h3>6 MONTHS</h3><div class="price"><small>₹</small>3500</div><span class="save">₹700 ki bachat</span><ul><li>Full gym access</li><li>Personal diet chart</li><li>Progress tracking</li><li>Sabse kam per-month kharcha (≈ ₹583)</li></ul><a class="btn" style="width:100%" href="#" data-wa="Hi Titan Fitness, mujhe 6 month (₹3500) ka plan lena hai.">Join karo — ₹3500</a></div>
+ </section>
+
+ <section id="work">
+  <h2>WORKOUT <em>PLAN</em></h2>
+  <div class="week" id="week"></div>
+  <div class="today" id="today"></div>
+  <h2 style="margin-top:10px">EXERCISE <em>LIBRARY</em></h2>
+  <div class="chips" id="chips"></div>
+  <div id="exlist"></div>
+ </section>
+
+ <section id="diet">
+  <h2>DIET <em>PLAN</em></h2>
+  <div class="chips" id="dchips"></div>
+  <div class="macro" id="macro"></div>
+  <div id="meals"></div>
+  <h2>BMI <em>CALCULATOR</em></h2>
+  <div class="card">
+   <label>Weight (kg)</label><input id="w" type="number" inputmode="decimal" placeholder="e.g. 70">
+   <label>Height (cm)</label><input id="h" type="number" inputmode="decimal" placeholder="e.g. 170">
+   <button class="btn" style="width:100%;margin-top:14px" onclick="bmi()">Calculate</button>
+   <div class="res" id="bres"><b id="bv"></b><p id="bt" style="color:#d6d2cb;margin-top:4px"></p></div>
+  </div>
+  <h2>SMART <em>TIPS</em></h2>
+  <ul class="tips"><li>Roz 3–4 litre paani piyo.</li><li>Workout ke baad 30–45 min me protein lo.</li><li>7–8 ghante ki neend muscle growth ke liye zaroori hai.</li><li>Sugar aur bahar ka tala hua khana kam karo.</li><li>Consistency &gt; intensity. Roz aao, rukna mat.</li></ul>
+ </section>
+
+ <section id="contact">
+  <h2>CONTACT <em>US</em></h2>
+  <div class="card">
+   <div class="row"><div class="ic">📍</div><div><b>Titan Fitness</b><br><span>Vaishali Nagar, Nagpur – 440017</span></div></div>
+   <div class="row"><div class="ic">📞</div><div><b>Call / WhatsApp</b><br><span>+91 95187 11846</span></div></div>
+   <a class="btn wa" style="width:100%;margin-bottom:10px" href="#" data-wa="Hi Titan Fitness, mujhe gym ke baare me jaankari chahiye.">WhatsApp pe message karo</a>
+   <a class="btn ghost" style="width:100%;margin-bottom:10px" href="tel:+919518711846">📞 Seedha call karo</a>
+   <a class="btn ghost" style="width:100%" href="https://www.google.com/maps/search/?api=1&query=Titan+Fitness+Vaishali+Nagar+Nagpur+440017">🗺️ Map me dekho</a>
+  </div>
+  <div class="card"><h3 style="font-size:24px">GYM RULES</h3><ul class="tips" style="margin-top:8px"><li>Apna towel saath laao.</li><li>Weights wapas jagah par rakho.</li><li>Pehli baar aa rahe ho to trainer se warm-up zarur seekho.</li></ul></div>
+  <p class="foot">© Titan Fitness · Nagpur</p>
+ </section>
+ </main>
+ <nav id="nav">
+  <button class="on" data-t="home"><i>🏠</i>Home</button>
+  <button data-t="plans"><i>💳</i>Plans</button>
+  <button data-t="work"><i>🏋️</i>Workout</button>
+  <button data-t="diet"><i>🥗</i>Diet</button>
+  <button data-t="contact"><i>📞</i>Contact</button>
+ </nav>
+</div>
+<script>
+const WA="919518711846";
+const $=s=>document.querySelector(s);
+function go(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#main').scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(a.dataset.wa)});
+const mots=["Jab thak jao tab rukna mat, jab kaam ho jaye tab ruko.","Body wahi banti hai jo tum roz karte ho.","Excuses se muscle nahi banta, weights se banta hai.","Aaj ka ek aur rep kal ka tumhara farak hai.","Discipline motivation se bada hota hai."];
+$('#mot').textContent=mots[new Date().getDate()%mots.length];
+
+const EX={
+Chest:[["🏋️","Bench Press","4 x 10","Back flat rakho, bar ko seene tak laao, push karte time saans bahar chhodo."],["💪","Incline Dumbbell Press","3 x 12","Upper chest ke liye. Bench 30–45° par rakho."],["🔻","Chest Fly","3 x 12","Kohni halki si mudi rahe, stretch feel karo."],["🤸","Push-ups","3 x 15","Core tight, body seedhi line me."],["🧲","Cable Crossover","3 x 15","Dono haath seene ke saamne squeeze karo."]],
+Back:[["🧗","Pull-ups","3 x 8","Poora hang karke chin bar ke upar tak jao."],["🚣","Barbell Row","4 x 10","Peeth seedhi, bar pet ki taraf kheencho."],["⬇️","Lat Pulldown","3 x 12","Kandhe neeche, bar chhaati tak laao."],["🪢","Seated Cable Row","3 x 12","Shoulder blades ko squeeze karo."],["🏗️","Deadlift","4 x 6","Kamar seedhi rakho, pehle halka weight lo."]],
+Legs:[["🦵","Squats","4 x 10","Ghutne pair ki direction me, heels zameen par."],["🦿","Leg Press","3 x 12","Ghutne poore lock mat karo."],["🚶","Lunges","3 x 12 (each)","Lamba kadam, peeth seedhi."],["🪑","Leg Extension","3 x 15","Quads ko upar squeeze karo."],["🦶","Calf Raises","4 x 20","Dheere upar-neeche, poora stretch."]],
+Shoulders:[["🏔️","Overhead Press","4 x 10","Core tight, bar sir ke upar tak."],["↔️","Lateral Raise","3 x 15","Halka weight, kohni se upar uthao."],["🦅","Rear Delt Fly","3 x 15","Jhuk kar peeche ki taraf kholo."],["🤷","Shrugs","3 x 15","Kandhe kaan ki taraf, 1 sec roko."],["🧭","Front Raise","3 x 12","Sirf kandhe ke level tak."]],
+Arms:[["💪","Barbell Curl","3 x 12","Kohni body ke paas, swing mat karo."],["🔨","Hammer Curl","3 x 12","Forearm aur biceps dono."],["🔱","Tricep Pushdown","3 x 15","Kohni fix, sirf forearm chalao."],["🛏️","Dips","3 x 10","Seedhe neeche jao, triceps par focus."],["🧊","Skull Crushers","3 x 12","Dheere neeche, sir ke peeche tak."]],
+Abs:[["🔥","Plank","3 x 45 sec","Kamar jhukne mat do."],["🚲","Bicycle Crunch","3 x 20","Dheere aur control me."],["🦵","Leg Raises","3 x 15","Neeche ki pet ke liye."],["🏔️","Mountain Climbers","3 x 30 sec","Tez speed, core tight."],["🔄","Russian Twist","3 x 20","Peeth thodi peeche jhuka ke."]],
+Cardio:[["🏃","Treadmill Run","20–30 min","Pehle 5 min walk se warm-up."],["🚴","Cycling","20 min","Fat burn ke liye medium speed."],["🪢","Skipping","5 x 2 min","Poore body ka cardio."],["⚡","HIIT","15 min","30 sec tez, 30 sec aaram."],["🧘","Stretching","10 min","Workout ke baad zaroor."]]
+};
+const SPLIT=[["MON","Chest","Chest + Triceps"],["TUE","Back","Back + Biceps"],["WED","Legs","Legs + Abs"],["THU","Shoulders","Shoulders + Abs"],["FRI","Arms","Arms + Cardio"],["SAT","Cardio","Full Body + Cardio"],["SUN",null,"Rest Day 😴"]];
+let dayI=(new Date().getDay()+6)%7,grp="Chest";
+function renderWeek(){$('#week').innerHTML=SPLIT.map((d,i)=>`<div class="day ${i===dayI?'on':''}" data-i="${i}"><b>${d[0]}</b>${d[1]||'Rest'}</div>`).join('');
+ $('#week').querySelectorAll('.day').forEach(e=>e.onclick=()=>{dayI=+e.dataset.i;renderWeek();if(SPLIT[dayI][1]){grp=SPLIT[dayI][1];renderChips();renderEx()}});
+ const d=SPLIT[dayI];$('#today').innerHTML=`<small style="color:var(--mute)">${dayI===(new Date().getDay()+6)%7?'AAJ KA PLAN':'PLAN'}</small><br><b>${d[2]}</b><br><small style="color:#d6d2cb">${d[1]?'Warm-up 5 min · har exercise ke beech 60–90 sec rest':'Aaj aaram karo, halki walk aur stretching.'}</small>`}
+function renderChips(){$('#chips').innerHTML=Object.keys(EX).map(k=>`<button class="chip ${k===grp?'on':''}">${k}</button>`).join('');
+ $('#chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{grp=c.textContent;renderChips();renderEx()})}
+function renderEx(){$('#exlist').innerHTML=EX[grp].map(e=>`<div class="ex"><div class="ic">${e[0]}</div><div class="t"><b>${e[1]}</b><span class="sr">${e[2]}</span><p>${e[3]}</p></div><span style="color:var(--mute)">⌄</span></div>`).join('');
+ $('#exlist').querySelectorAll('.ex').forEach(x=>x.onclick=()=>x.classList.toggle('open'))}
+renderWeek();renderChips();renderEx();
+
+const DIET={
+"Weight Loss":{m:["1600","110g","160g","45g"],meals:[["7:00 AM","Subah","Nimbu-paani + 4 bheege badam"],["8:30 AM","Breakfast","2 egg whites + 1 poha/oats ki bowl ya 2 moong dal chilla"],["11:30 AM","Snack","1 fruit (apple/papita) + chhaach"],["2:00 PM","Lunch","2 roti + dal + sabzi + salad + 1 katori dahi"],["5:30 PM","Pre-workout","Chai (bina cheeni) + 1 kela"],["8:30 PM","Dinner","Paneer/chicken 100g + sabzi + 1 roti"]]},
+"Muscle Gain":{m:["2800","160g","340g","75g"],meals:[["7:00 AM","Subah","10 badam + 2 khajoor + 1 glass doodh"],["8:30 AM","Breakfast","4 egg (2 poore + 2 whites) + 3 paratha/brown bread + 1 kela"],["11:30 AM","Snack","Peanut butter sandwich + doodh / protein shake"],["2:00 PM","Lunch","3–4 roti + chawal + dal + chicken/paneer 150g + sabzi + dahi"],["5:30 PM","Pre-workout","Kela + oats ya poha"],["7:30 PM","Post-workout","Whey protein / 3 egg + 1 fruit"],["9:30 PM","Dinner","3 roti + dal + paneer/chicken + sabzi + 1 glass doodh"]]},
+"Maintain":{m:["2200","120g","250g","60g"],meals:[["7:00 AM","Subah","Paani + 5 badam"],["8:30 AM","Breakfast","3 egg ya besan chilla + 1 roti + chai"],["11:30 AM","Snack","Fruit + chana/murmura"],["2:00 PM","Lunch","3 roti + dal + sabzi + salad + dahi"],["5:30 PM","Pre-workout","Kela + black coffee"],["8:30 PM","Dinner","2–3 roti + paneer/chicken + sabzi"]]}
+};
+let dg="Weight Loss";
+function renderDiet(){$('#dchips').innerHTML=Object.keys(DIET).map(k=>`<button class="chip ${k===dg?'on':''}">${k}</button>`).join('');
+ $('#dchips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{dg=c.textContent;renderDiet()});
+ const D=DIET[dg],L=["Calories","Protein","Carbs","Fat"];
+ $('#macro').innerHTML=D.m.map((v,i)=>`<div><b>${v}${i?'':''}</b><span>${L[i]}${i?' (g)':''}</span></div>`).join('');
+ $('#meals').innerHTML=D.meals.map(m=>`<div class="meal"><div class="tm">${m[0]}</div><div><b>${m[1]}</b><span>${m[2]}</span></div></div>`).join('')+'<p style="color:var(--mute);font-size:12px;margin-bottom:6px">Ye ek general plan hai. Medical condition ho to doctor se poochho.</p>'}
+renderDiet();
+function bmi(){const w=+$('#w').value,h=+$('#h').value/100;if(!w||!h)return;const b=w/(h*h);
+ const t=b<18.5?"Underweight — Muscle Gain diet follow karo.":b<25?"Normal — Maintain diet badhiya rahega.":b<30?"Overweight — Weight Loss plan try karo.":"Obese — trainer aur doctor se salah lo.";
+ $('#bv').textContent=b.toFixed(1);$('#bt').textContent=t;$('#bres').style.display='block'}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').style.display='flex'});
+$('#instBtn').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#inst').style.display='none'};
+addEventListener('appinstalled',()=>$('#inst').style.display='none');
+</script>
+</body>
+</html>
